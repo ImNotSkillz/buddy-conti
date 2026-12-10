@@ -543,6 +543,7 @@ async function gh(s,path,opt={}){return fetch('https://api.github.com/repos/'+s.
   headers:{Authorization:'Bearer '+s.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}})}
 // shortcut: l'API "contents" legge file fino a 1 MB (circa 5.000 movimenti), oltre serve l'API git/blobs
 async function syncOnce(pw){const s=data.sync;
+  s.repo=s.repo.replace(/^ImNotSkillz\//i,'IsluArt/'); // account GitHub rinominato: aggiorna gli archivi vecchi
   const r=await gh(s,'/contents/vault.json');let sha=null;
   if(r.ok){const j=await r.json(),box=JSON.parse(atob(j.content.replace(/\s/g,'')));sha=j.sha;let k=key,sl=salt;
     if(box.salt!==b64(salt)){if(!pw)throw 'salt';sl=unb64(box.salt);k=await deriveKey(pw,sl)}
